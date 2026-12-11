@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart | DineEase</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Arial, sans-serif; background: #fffaf4; color: #30251f; }
+        nav { background: white; padding: 20px 7%; display: flex; justify-content: space-between; align-items: center; }
+        nav h2 { color: #b64b28; }
+        nav a { text-decoration: none; color: #30251f; margin-left: 15px; }
+        .container { max-width: 850px; margin: 45px auto; padding: 25px; }
+        h1 { text-align: center; color: #a74324; margin-bottom: 30px; }
+        .cart-item { background: white; padding: 20px; margin-bottom: 15px; border-radius: 10px; box-shadow: 0 3px 12px #00000010; display: flex; justify-content: space-between; gap: 15px; }
+        .cart-item h3 { margin-top: 0; }
+        .price { color: #b64b28; font-weight: bold; }
+        .remove { color: #c0392b; text-decoration: none; }
+        .total { background: white; padding: 22px; border-radius: 10px; text-align: right; margin-top: 25px; }
+        .btn { display: inline-block; background: #c65a32; color: white; text-decoration: none; padding: 13px 22px; border-radius: 6px; font-weight: bold; margin-top: 12px; }
+        .empty { text-align: center; padding: 45px; background: white; border-radius: 10px; }
+        @media(max-width:600px) { .cart-item { flex-direction: column; } }
+    </style>
+</head>
+<body>
+    <nav>
+        <h2>DineEase.</h2>
+        <div>
+            <a href="/">Home</a>
+            <a href="/menu">Menu</a>
+            <a href="/cart">Cart</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>My Shopping Cart</h1>
+
+        {% if cart %}
+            {% for item in cart %}
+            <div class="cart-item">
+                <div>
+                    <h3>{{ item.name }}</h3>
+                    <p>Quantity: {{ item.quantity }}</p>
+                    <p class="price">?{{ item.price }} each</p>
+                </div>
+                <div>
+                    <p class="price">?{{ item.price * item.quantity }}</p>
+                    <a class="remove" href="{{ url_for('remove', food_id=item.id) }}">Remove Item</a>
+                </div>
+            </div>
+            {% endfor %}
+
+            <div class="total">
+                <h2>Total: ?{{ total }}</h2>
+                <a class="btn" href="/checkout">Proceed to Checkout</a>
+            </div>
+        {% else %}
+            <div class="empty">
+                <h2>Your cart is empty!</h2>
+                <p>Explore our delicious menu and add your favourite food.</p>
+                <a class="btn" href="/menu">Explore Menu</a>
+            </div>
+        {% endif %}
+    </main>
+</body>
+</html>

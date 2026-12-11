@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard - DineEase</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h1>DineEase Admin Dashboard</h1>
+
+    <h2>Dashboard Overview</h2>
+    <p>Total Orders: {{ orders|length }}</p>
+    <p>Total Reservations: {{ bookings|length }}</p>
+
+    <h2>Recent Orders</h2>
+    {% for order in orders %}
+        <div>
+            <h3>Order #{{ order.id }}</h3>
+            <p>Customer ID: {{ order.user_id }}</p>
+            <p>Total: ?{{ order.total }}</p>
+            <p>Date: {{ order.order_date }}</p>
+        </div>
+        <hr>
+    {% else %}
+        <p>No orders available.</p>
+    {% endfor %}
+
+    <h2>Table Reservations</h2>
+    {% for booking in bookings %}
+        <div>
+            <p>{{ booking.customer_name }} - {{ booking.date }} - {{ booking.time }}</p>
+            <p>Guests: {{ booking.guests }}</p>
+        </div>
+        <hr>
+    {% else %}
+        <p>No reservations available.</p>
+    {% endfor %}
+</body>
+</html>

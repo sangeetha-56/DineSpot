@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DineEase - Booking Confirmed</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body style="text-align:center; padding:60px; font-family:Arial; background:#fff7f0;">
+    <h1>DineEase</h1>
+    <h2>Reservation Submitted Successfully!</h2>
+    <p>Thank you, {{ booking.customer_name }}.</p>
+    <p>Your reservation details have been saved.</p>
+    <p>Date: {{ booking.date }} | Time: {{ booking.time }}</p>
+    <p>Guests: {{ booking.guests }}</p>
+    <a href="/">Back to Home</a>
+</body>
+</html>

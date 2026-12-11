@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Orders - DineEase</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h1>My Orders</h1>
+
+    <a href="{{ url_for('home') }}">Home</a>
+    <hr>
+
+    {% if orders %}
+        {% for order in orders %}
+            <div class="order-card">
+                <h3>Order #{{ order.id }}</h3>
+                <p>Date: {{ order.order_date }}</p>
+
+                {% for item in order.items_list %}
+                    <p>
+                        {{ item.name }} -
+                        Quantity: {{ item.quantity }} -
+                        ?{{ item.price }}
+                    </p>
+                {% endfor %}
+
+                <h3>Total: ?{{ order.total }}</h3>
+            </div>
+            <hr>
+        {% endfor %}
+    {% else %}
+        <p>You have not placed any orders yet.</p>
+    {% endif %}
+</body>
+</html>

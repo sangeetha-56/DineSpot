@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DineEase | Restaurant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #fffaf4; color: #30251f; }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 7%; background: white; }
+        nav h2 { color: #b64b28; }
+        nav a { text-decoration: none; color: #30251f; margin-left: 18px; font-weight: bold; }
+        .hero { min-height: 520px; display: flex; align-items: center; padding: 60px 8%; color: white;
+            background: linear-gradient(90deg, rgba(0,0,0,.78), rgba(0,0,0,.15)),
+            url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600') center/cover; }
+        .hero-content { max-width: 600px; }
+        .hero h1 { font-size: clamp(40px, 6vw, 68px); margin-bottom: 20px; }
+        .hero p { font-size: 19px; line-height: 1.7; margin-bottom: 28px; }
+        .btn { display: inline-block; padding: 14px 25px; margin: 5px; border-radius: 6px; background: #c65a32; color: white; text-decoration: none; font-weight: bold; }
+        .btn.secondary { background: white; color: #a74324; }
+        .welcome { text-align: center; padding: 65px 20px; }
+        .welcome h2 { font-size: 32px; margin-bottom: 15px; }
+        .welcome p { color: #75665d; line-height: 1.7; }
+        footer { text-align: center; background: #30251f; color: white; padding: 30px; line-height: 1.8; }
+        @media(max-width:700px) { nav { flex-direction: column; gap: 15px; } nav a { margin: 5px; } .hero { min-height: 430px; } }
+    </style>
+</head>
+<body>
+    <nav>
+        <h2>DineEase.</h2>
+        <div>
+            <a href="/">Home</a>
+            <a href="/menu">Menu</a>
+            <a href="/reserve">Book a Table</a>
+            <a href="/cart">Cart</a>
+            <a href="/my-orders">My Orders</a>
+            {% if session.get('user_id') %}
+                <a href="/profile">Profile</a>
+                <a href="/logout">Logout</a>
+            {% else %}
+                <a href="/login">Login</a>
+                <a href="/register">Register</a>
+            {% endif %}
+        </div>
+        <a href="/contact">Contact Us</a>
+    <a href="/about">About Us</a>
+</nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Good Food.<br>Great Moments.</h1>
+            <p>Welcome to DineEase, where delicious food and memorable dining experiences come together.</p>
+            <a class="btn" href="/menu">Explore Menu</a>
+            <a class="btn secondary" href="/reserve">Book a Table</a>
+        </div>
+    </section>
+
+    <section class="welcome">
+        <h2>Welcome to DineEase</h2>
+        <p>Discover delicious dishes, enjoy friendly service and make every meal special.</p>
+    </section>
+
+    <footer>
+        <h2>DineEase.</h2>
+        <p>Church Street, Bengaluru</p>
+        <p>hello@dineease.com</p>
+        <p>? 2026 DineEase. All rights reserved.</p>
+    </footer>
+</body>
+</html>

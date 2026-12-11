@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DineEase - My Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body style="font-family:Arial;background:#fff7f0;text-align:center;padding:50px">
+    <h1>DineEase</h1>
+    <h2>My Profile</h2>
+    <div style="background:white;padding:30px;margin:auto;max-width:400px;border-radius:15px">
+        <h3>Welcome, {{ user.name }}!</h3>
+        <p>Email: {{ user.email }}</p>
+        <a href="/menu">Explore Menu</a><br><br>
+        <a href="/cart">My Cart</a><br><br>
+        <a href="/logout">Logout</a>
+    </div>
+</body>
+</html>

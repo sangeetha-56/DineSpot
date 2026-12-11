@@ -1,0 +1,60 @@
+* { margin:0; padding:0; box-sizing:border-box; font-family:Arial,sans-serif; }
+html { scroll-behavior:smooth; }
+body { background:#fffaf5; color:#30241e; }
+nav { display:flex; justify-content:space-between; align-items:center; padding:22px 8%; background:white; }
+nav h2 { color:#914d2e; font-size:28px; }
+nav a { text-decoration:none; color:#333; margin-left:22px; }
+.hero { min-height:550px; display:flex; align-items:center; padding:70px 9%; color:white; background:linear-gradient(#0008,#0008),url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600') center/cover; }
+.hero div { max-width:650px; }
+.hero h1 { font-size:55px; margin:20px 0; }
+.hero p { line-height:1.8; margin-bottom:25px; }
+.tagline { color:#c18b50; letter-spacing:3px; font-weight:bold; }
+.btn { display:inline-block; background:#9a542f; color:white; text-decoration:none; padding:14px 25px; border-radius:5px; margin:5px; }
+.outline { background:transparent; border:1px solid white; }
+section:not(.hero) { padding:75px 8%; text-align:center; }
+section h2 { font-size:35px; margin-bottom:20px; }
+.cards { display:flex; justify-content:center; gap:25px; flex-wrap:wrap; margin-top:35px; }
+.card { width:300px; background:white; padding-bottom:20px; border-radius:10px; overflow:hidden; box-shadow:0 5px 20px #0001; }
+.card img { width:100%; height:210px; object-fit:cover; }
+.card h3,.card p,.card b { margin:12px; display:block; }
+.card b { color:#a65d31; font-size:20px; }
+#reserve { background:#75432d; color:white; }
+footer { text-align:center; background:#211b17; color:white; padding:40px; line-height:2; }
+footer h2 { color:#d69b45; }
+@media(max-width:700px) { nav { flex-direction:column; gap:20px; } nav a { margin:8px; } .hero h1 { font-size:38px; } }
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff7f0;
+    font-family: Arial, sans-serif;
+}
+.auth-card {
+    background: white;
+    width: 350px;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,.1);
+    text-align: center;
+}
+.auth-card input {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    box-sizing: border-box;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+.auth-card button {
+    width: 100%;
+    padding: 13px;
+    background: #e76f35;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+.auth-card a { color: #e76f35; }

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DineEase - Book a Table</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .booking-box { max-width: 500px; margin: 40px auto; padding: 30px; background: white; border-radius: 15px; box-shadow: 0 4px 20px #ddd; }
+        .booking-box input, .booking-box select, .booking-box textarea { width: 100%; padding: 12px; margin: 9px 0 16px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 7px; }
+        .booking-box button { width: 100%; padding: 14px; background: #e76f35; color: white; border: 0; border-radius: 7px; cursor: pointer; }
+        body { background: #fff7f0; font-family: Arial, sans-serif; }
+    </style>
+</head>
+<body>
+    <div class="booking-box">
+        <h1>DineEase</h1>
+        <h2>Book Your Table</h2>
+        <form method="POST">
+            <label>Full Name</label>
+            <input type="text" name="name" required>
+
+            <label>Email Address</label>
+            <input type="email" name="email" required>
+
+            <label>Reservation Date</label>
+            <input type="date" name="date" required>
+
+            <label>Reservation Time</label>
+            <input type="time" name="time" required>
+
+            <label>Number of Guests</label>
+            <select name="guests" required>
+                <option value="1">1 Guest</option>
+                <option value="2">2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5">5 Guests</option>
+                <option value="6">6 Guests</option>
+            </select>
+
+            <label>Special Requests</label>
+            <textarea name="requests" placeholder="Any special requests?"></textarea>
+
+            <button type="submit">Confirm Reservation</button>
+        </form>
+        <p><a href="/">Back to Home</a></p>
+    </div>
+</body>
+</html>

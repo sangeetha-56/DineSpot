@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DineEase - Reservations</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body { font-family: Arial; background: #fff7f0; padding: 25px; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background: #e76f35; color: white; }
+        h1 { color: #e76f35; }
+    </style>
+</head>
+<body>
+    <h1>DineEase - Reservation Dashboard</h1>
+    <h2>Customer Bookings</h2>
+    {% if bookings %}
+    <table>
+        <tr>
+            <th>Name</th><th>Email</th><th>Date</th>
+            <th>Time</th><th>Guests</th><th>Requests</th>
+        </tr>
+        {% for booking in bookings %}
+        <tr>
+            <td>{{ booking.customer_name }}</td>
+            <td>{{ booking.email }}</td>
+            <td>{{ booking.date }}</td>
+            <td>{{ booking.time }}</td>
+            <td>{{ booking.guests }}</td>
+            <td>{{ booking.requests or '-' }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>No reservations have been made yet.</p>
+    {% endif %}
+    <p><a href="/">Back to Home</a></p>
+</body>
+</html>
